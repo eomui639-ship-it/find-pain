@@ -10,11 +10,7 @@ type Props = {
 
 export function DetailMap({ selectedPart, selectedDetailId, onSelect, onBack }: Props) {
   const details = detailParts.filter((detail) => detail.parentId === selectedPart.id);
-  const visualType = selectedPart.id === "front_abdomen"
-    ? "abdomen"
-    : selectedPart.id === "back_shoulder"
-      ? "shoulder"
-      : "generic";
+  const visualType = getDetailVisualType(selectedPart.id);
 
   return (
     <section className="panel">
@@ -57,6 +53,40 @@ export function DetailMap({ selectedPart, selectedDetailId, onSelect, onBack }: 
                 <div className="shoulder-band shoulder-lower" />
               </>
             )}
+            {visualType === "head" && (
+              <>
+                <div className="head-outline" />
+                <div className="face-line face-eye" />
+                <div className="face-line face-nose" />
+                <div className="face-line face-mouth" />
+              </>
+            )}
+            {visualType === "chest" && (
+              <>
+                <div className="chest-outline" />
+                <div className="chest-midline" />
+                <div className="rib-line rib-left" />
+                <div className="rib-line rib-right" />
+              </>
+            )}
+            {visualType === "arm" && (
+              <>
+                <div className="limb-outline arm-outline" />
+                <div className="joint-dot elbow-dot" />
+              </>
+            )}
+            {visualType === "hand" && (
+              <>
+                <div className="hand-outline" />
+                <div className="finger-lines" />
+              </>
+            )}
+            {visualType === "leg" && (
+              <>
+                <div className="limb-outline leg-outline" />
+                <div className="joint-dot knee-dot" />
+              </>
+            )}
             {visualType === "generic" && <div className="generic-outline" />}
           </div>
           {details.map((detail) => (
@@ -78,4 +108,15 @@ export function DetailMap({ selectedPart, selectedDetailId, onSelect, onBack }: 
       <p className="helper-text">복부, 어깨/등처럼 넓은 부위는 확대된 그림처럼 세부 위치를 다시 선택합니다.</p>
     </section>
   );
+}
+
+function getDetailVisualType(partId: string) {
+  if (partId === "front_abdomen") return "abdomen";
+  if (partId === "back_shoulder") return "shoulder";
+  if (partId.includes("head") || partId.includes("neck")) return "head";
+  if (partId.includes("chest")) return "chest";
+  if (partId.includes("arm")) return "arm";
+  if (partId.includes("hand")) return "hand";
+  if (partId.includes("leg")) return "leg";
+  return "generic";
 }

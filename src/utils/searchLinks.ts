@@ -25,6 +25,11 @@ export function buildPainSearchLinks(partTitle: string, detailLabel: string): Pa
       url: `https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(baseQuery)}`
     },
     {
+      label: "구글 이미지",
+      description: "부위별 통증 위치 이미지를 함께 찾아봅니다.",
+      url: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(baseQuery)}`
+    },
+    {
       label: "관련 병원 검색",
       description: "선택 위치와 관련된 병원 검색어로 찾아봅니다.",
       url: `https://search.naver.com/search.naver?query=${encodeURIComponent(departmentQuery)}`
