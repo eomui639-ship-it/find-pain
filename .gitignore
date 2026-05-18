@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+dev-server.log
+preview-server.log
+.playwright-mcp/
+.superpowers/
+health-app-mvp-options.html
