@@ -17,6 +17,7 @@ export function BodyMap({ view, selectedPartId, onSelect }: Props) {
         <h2>몸 그림에서 아픈 부위를 누르세요</h2>
       </div>
       <div className={`body-map body-map-${view}`} aria-label={`${view} body map`}>
+        <div className="three-d-badge">3D 스타일 보기</div>
         <svg className="human-svg" viewBox="0 0 240 560" role="img" aria-label="사람 몸 그림">
           <path
             className="human-silhouette"

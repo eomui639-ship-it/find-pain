@@ -102,6 +102,10 @@ input {
   border: 1px solid #d8e0ea;
   border-radius: 8px;
   overflow: hidden;
+  perspective: 900px;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(35, 90, 166, 0.08), transparent 38%),
+    #fff;
 }
 
 .human-svg {
@@ -109,6 +113,9 @@ input {
   inset: 16px 42px;
   width: calc(100% - 84px);
   height: calc(100% - 32px);
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) rotateX(2deg);
+  transition: transform 180ms ease;
 }
 
 .human-silhouette {
@@ -126,11 +133,30 @@ input {
 }
 
 .body-map-side .human-svg {
-  transform: scaleX(0.72);
+  transform: rotateY(-34deg) rotateX(2deg) scaleX(0.86);
 }
 
 .body-map-back .human-silhouette {
   fill: #f3c18b;
+}
+
+.body-map-back .human-svg {
+  transform: rotateY(180deg) rotateX(2deg);
+}
+
+.three-d-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  border: 1px solid #d8e0ea;
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #235aa6;
+  font-size: 12px;
+  font-weight: 900;
+  backdrop-filter: blur(8px);
 }
 
 .body-hotspot {
@@ -602,6 +628,17 @@ input {
   background: #fff7ed;
   border-color: #fed7aa;
   color: #9a3412;
+}
+
+.pain-info-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: #344256;
+  line-height: 1.65;
+}
+
+.pain-info-list li + li {
+  margin-top: 4px;
 }
 
 .primary-link,

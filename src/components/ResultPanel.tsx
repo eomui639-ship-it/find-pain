@@ -1,5 +1,6 @@
 import type { BodyPart, DetailPart } from "../data/bodyParts";
 import { getGuidance } from "../data/results";
+import { buildPainInfoList } from "../utils/painInfoList";
 import { buildPainSearchLinks } from "../utils/searchLinks";
 import { buildPharmacySummary } from "../utils/summary";
 import type { SymptomAnswers } from "./SymptomQuestions";
@@ -16,6 +17,7 @@ export function ResultPanel({ selectedPart, selectedDetail, answers, onRestart }
   const summary = buildPharmacySummary(selectedPart, selectedDetail, answers);
   const hospitalUrl = `https://map.naver.com/p/search/${encodeURIComponent(guidance.hospitalSearch)}`;
   const searchLinks = buildPainSearchLinks(selectedPart.detailTitle, selectedDetail.label);
+  const painInfoItems = buildPainInfoList(selectedDetail.id);
 
   async function copySummary() {
     await navigator.clipboard.writeText(summary);
@@ -65,6 +67,15 @@ export function ResultPanel({ selectedPart, selectedDetail, answers, onRestart }
             </a>
           ))}
         </div>
+      </div>
+
+      <div className="result-box">
+        <strong>통증 관련 확인 리스트</strong>
+        <ul className="pain-info-list">
+          {painInfoItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
 
       <button className="secondary-button" onClick={copySummary} type="button">
